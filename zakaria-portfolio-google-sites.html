@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zakaria Zouari – Portfolio</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A1226;--panel:#101B38;--line:#23325C;--text:#EAEFFF;--muted:#9DAACC;--amber:#FFB224;--blue:#7490FF;
+--head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--body:"Hanken Grotesk","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--text);font:400 1.05rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+ul{list-style:none;padding:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.muted{color:var(--muted)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(10,18,38,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:60px}
+nav b{font:600 1.05rem var(--head);white-space:nowrap}
+nav ul{display:flex;gap:22px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav ul a{text-decoration:none;color:var(--muted);font-size:.95rem;white-space:nowrap}
+nav ul a:hover{color:var(--text)}
+
+/* hero */
+.hero{position:relative;height:clamp(560px,100vh,800px);display:flex;align-items:flex-end;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.3;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+#wave{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;padding-bottom:64px}
+h1{font:700 clamp(3.4rem,12vw,8.5rem)/.88 var(--head);letter-spacing:-.035em}
+.lead{max-width:34rem;color:var(--muted);font-size:1.2rem;margin:22px 0 28px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);margin:0 10px 10px 0;transition:background .2s}
+.btn:hover{background:var(--panel)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:#1A1200}
+.btn.main:hover{background:#FFC650}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero .wrap>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .wrap>:nth-child(2){animation-delay:.15s}
+.hero .wrap>:nth-child(3){animation-delay:.3s}
+
+/* sections */
+.sec{border-top:1px solid var(--line);padding:clamp(56px,9vw,104px) 0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:32px 48px}
+.grid>h2{font:600 clamp(1.7rem,3vw,2.4rem)/1.1 var(--head);letter-spacing:-.02em;position:sticky;top:84px;align-self:start}
+h3{font:600 1.3rem/1.25 var(--head);letter-spacing:-.01em}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+/* about */
+.about p{font:500 clamp(1.25rem,2.2vw,1.65rem)/1.45 var(--head)}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:10px 28px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.facts dt{color:var(--muted)}
+.facts dd{font-weight:500}
+
+/* project */
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags li{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.92rem}
+.panel{margin:32px 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel svg{display:block;width:100%;height:auto}
+.curve{stroke-dasharray:1;stroke-dashoffset:0}
+.js .curve{stroke-dashoffset:1}
+.js .in .curve{animation:draw 2.4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.steps li{border-top:2px solid var(--amber);padding-top:16px;counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:600 .95rem var(--head);color:var(--amber);margin-bottom:6px}
+.steps h4{font:600 1.1rem var(--head);margin-bottom:6px}
+.steps p{color:var(--muted);font-size:.98rem}
+
+/* timeline */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.tl{margin:20px 0 0 6px;padding-left:28px;border-left:1px solid var(--line)}
+.tl li{position:relative;padding-bottom:26px}
+.tl li::before{content:"";position:absolute;left:-36px;top:7px;width:15px;height:15px;border-radius:50%;border:2px solid var(--amber);background:var(--bg)}
+.when{color:var(--muted);font-size:.92rem}
+.tl p{color:var(--muted);margin-top:4px;font-size:.98rem}
+
+/* ledger rows */
+.row{display:grid;grid-template-columns:150px 1fr;gap:6px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0;padding-top:0}
+.row .when{padding-top:4px}
+.role{color:var(--amber);font-weight:600;font-size:.95rem}
+.row p{color:var(--muted);margin-top:6px}
+.list{margin-top:12px}
+.list li{padding:8px 0;border-top:1px solid var(--line);color:var(--muted)}
+.list li:first-child{border-top:0}
+.gap{margin-top:40px}
+
+/* contact */
+.big{font:600 clamp(1.7rem,4vw,3rem)/1.12 var(--head);letter-spacing:-.025em;max-width:22ch;margin-bottom:28px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.92rem}
+
+@media(max-width:760px){
+.grid,.cols,.steps,.row{grid-template-columns:1fr}
+.grid>h2{position:static}
+nav b{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.js .rv{opacity:1;transform:none}
+.js .curve{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>Zakaria Zouari</b>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#project">Project</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Zakaria<br>Zouari</h1>
+    <p class="lead">Pre-engineering student at MedTech in Tunis. I build IoT and software projects in Python, C and Java.</p>
+    <div>
+      <a class="btn main" href="#project">See my project</a>
+      <a class="btn" href="#contact">Contact me</a>
+      <a class="btn" data-cv href="#" target="_blank" rel="noopener" hidden>Download CV</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="about">
+  <div class="wrap grid">
+    <h2>About</h2>
+    <div class="about rv">
+      <p>I prototyped an ESP32 energy-monitoring system, competed in IEEEXtreme, and held leadership roles across SMU student organisations. I’m looking for an internship in software engineering and technology innovation.</p>
+      <dl class="facts">
+        <dt>Based in</dt><dd>Tunis, Tunisia</dd>
+        <dt>Studying</dt><dd>Pre-Engineering Preparatory Cycle, South Mediterranean University (MedTech)</dd>
+        <dt>GPA</dt><dd>3.1 / 4.0</dd>
+        <dt>Looking for</dt><dd>Internship in software engineering and technology innovation</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="project">
+  <div class="wrap grid">
+    <h2>Featured project</h2>
+    <div class="rv">
+      <h3>Smart Energy Monitoring System (SEMS)</h3>
+      <p class="muted">MedTech course project</p>
+      <ul class="tags"><li>ESP32</li><li>C</li><li>Java</li><li>IoT sensors</li></ul>
+      <div class="panel" aria-hidden="true">
+        <svg viewBox="0 0 600 140" fill="none">
+          <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7490FF"/><stop offset="1" stop-color="#FFB224"/></linearGradient></defs>
+          <line x1="0" y1="124" x2="600" y2="124" stroke="#23325C" stroke-dasharray="4 6"/>
+          <path class="curve" pathLength="1" d="M0 100C60 100 70 40 130 50S200 110 260 80S340 20 400 45S480 95 540 60L600 70" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <ol class="steps">
+        <li><h4>Measure</h4><p>Smart sensors feed an ESP32 that tracks real-time power consumption.</p></li>
+        <li><h4>Connect and log</h4><p>I programmed the hardware-to-software communication and automated data logging in C and Java.</p></li>
+        <li><h4>Analyse</h4><p>The system analyses usage patterns to help optimise household energy efficiency.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="experience">
+  <div class="wrap grid">
+    <h2>Experience and education</h2>
+    <div class="cols rv">
+      <div>
+        <h3>Experience</h3>
+        <ul class="tl">
+          <li><strong>Visteon</strong><div class="when">Observation internship, 1 month</div></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Education</h3>
+        <ul class="tl">
+          <li>
+            <strong>South Mediterranean University – MedTech, Tunis</strong>
+            <div class="when">Sep 2025 – Jun 2030 (expected)</div>
+            <p>Pre-Engineering Preparatory Cycle, year 1 of 2 completed. GPA 3.1/4.0.</p>
+            <p>Modules: Programming Fundamentals, Mathematics, Physics, Chemistry, Computer Science Essentials, Digital Systems, Microeconomics.</p>
+          </li>
+          <li>
+            <strong>Pioneer Bourguiba High School, Tunis</strong>
+            <div class="when">2021 – 2025</div>
+            <p>Mathematics Baccalaureate, 14/20.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="leadership">
+  <div class="wrap grid">
+    <h2>Leadership and volunteering</h2>
+    <div class="rv">
+      <div class="row">
+        <div class="when">2026</div>
+        <div><h3>SMU Student Department</h3><div class="role">Events Organiser</div>
+        <p>Co-organised SMU Career Day, managing logistics and student–industry coordination. Supported the MSB International Accreditation Celebration and co-organised a high school Open House Day (2022).</p></div>
+      </div>
+      <div class="row">
+        <div class="when">2026</div>
+        <div><h3>SMU Enactus</h3><div class="role">HR Member</div>
+        <p>Proposed ideas and solutions in HR team meetings and organisational discussions.</p></div>
+      </div>
+      <div class="row">
+        <div class="when">Ramadan 2026</div>
+        <div><h3>SMU Lions Club, Koffet Ramadan</h3><div class="role">Volunteer</div>
+        <p>Delivered food and household appliances to low-income families in an underprivileged village outside Tunis.</p></div>
+      </div>
+      <div class="row">
+        <div class="when">Ramadan 2023</div>
+        <div><h3>Interact Club</h3><div class="role">Volunteer</div>
+        <p>Distributed hot dinners to homeless individuals across Tunis.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="achievements">
+  <div class="wrap grid">
+    <h2>Achievements and certificates</h2>
+    <div class="rv">
+      <div class="row">
+        <div class="when">2025</div>
+        <div><h3>IEEEXtreme Global 24-Hour Programming Challenge</h3><div class="role">Competitor</div></div>
+      </div>
+      <div class="row">
+        <div class="when">2023 and 2024</div>
+        <div><h3>National High School Musical Competition</h3><div class="role">Winner</div></div>
+      </div>
+      <div class="row">
+        <div class="when">2026</div>
+        <div><h3>Student communities</h3><div class="role">Member</div>
+        <p>IEEE Student Branch, Enactus, Google Developer Student Club, Microsoft Student Club</p></div>
+      </div>
+      <div class="cols gap">
+        <div>
+          <h3>Coursera certificates</h3>
+          <ul class="list">
+            <li>Object-Oriented Programming with Java (LearnQuest)</li>
+            <li>Programming with C (Simplilearn)</li>
+            <li>Technical Support Fundamentals (Google)</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Microsoft Student Ambassador workshops at SMU</h3>
+          <ul class="list">
+            <li>GPT-5 for Developers</li>
+            <li>Building Generative AI with C# &amp; .NET</li>
+            <li>Prompt Engineering Using Copilot</li>
+            <li>Power BI &amp; Excel</li>
+            <li>Turn Ideas into Action with BMC &amp; MVP</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="skills">
+  <div class="wrap grid">
+    <h2>Skills and languages</h2>
+    <div class="rv">
+      <h3>Technical</h3>
+      <ul class="tags"><li>Python</li><li>C</li><li>Java</li><li>IoT prototyping (ESP32)</li><li>AI tools</li><li>Microsoft Office</li><li>Power BI</li><li>Driving licence</li></ul>
+      <h3 class="gap">Personal</h3>
+      <ul class="tags"><li>Leadership and initiative</li><li>Event coordination</li><li>Teamwork</li><li>Communication</li><li>Problem-solving</li></ul>
+      <div class="cols gap">
+        <div>
+          <h3>Languages</h3>
+          <dl class="facts" style="border:0;padding:0;margin-top:12px">
+            <dt>Arabic</dt><dd>Fluent</dd>
+            <dt>French</dt><dd>Fluent</dd>
+            <dt>English</dt><dd>Fluent writing, intermediate speaking and reading</dd>
+            <dt>Spanish</dt><dd>Basic</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Interests</h3>
+          <ul class="list"><li>Music</li><li>Drawing and visual design</li><li>Fitness and team sports</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap grid">
+    <h2>Contact</h2>
+    <div class="rv">
+      <p class="big">Open to internships in software engineering and technology innovation.</p>
+      <a class="btn main" href="mailto:zakaria.zouari@medtech.tn" target="_blank" rel="noopener">zakaria.zouari@medtech.tn</a>
+      <a class="btn" href="tel:+21650955581">+216 50 955 581</a>
+      <a class="btn" data-cv href="#" target="_blank" rel="noopener" hidden>Download CV</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Zakaria Zouari. Tunis, Tunisia.</div></footer>
+
+<script>
+(function(){
+  // EDIT: paste your Google Drive share link to your CV PDF between the quotes to show the "Download CV" buttons.
+  var CV_URL = "";
+  if (CV_URL) document.querySelectorAll('[data-cv]').forEach(function(a){ a.href = CV_URL; a.hidden = false; });
+
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: .12});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  // interactive power-wave background
+  var c = document.getElementById('wave'), ctx = c.getContext('2d'), hero = c.parentNode;
+  var w = 0, h = 0, t = 0, vis = true, run = false;
+  var m = {x:.5, y:.5, a:0, tx:.5, ty:.5, ta:0};
+  // amplitude, frequency, speed, phase, rgb, alpha, line width
+  var L = [[.13,1.3,.7,0,'255,178,36',1,2.4],[.09,2.2,-.5,1.7,'116,144,255',.65,1.7],[.06,3.5,.9,3.1,'116,144,255',.35,1.2]];
+
+  function size(){
+    var d = Math.min(devicePixelRatio || 1, 2);
+    w = hero.clientWidth; h = hero.clientHeight;
+    c.width = w * d; c.height = h * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function draw(){
+    m.x += (m.tx - m.x) * .08; m.y += (m.ty - m.y) * .08; m.a += (m.ta - m.a) * .06;
+    ctx.clearRect(0, 0, w, h);
+    L.forEach(function(l, i){
+      ctx.beginPath();
+      for (var px = 0; px <= w; px += 5){
+        var x = px / w, g = Math.exp(-Math.pow((x - m.x) / .14, 2)) * m.a;
+        var v = Math.sin(x * 6.283 * l[1] + t * l[2] + l[3]) + .5 * Math.sin(x * 6.283 * l[1] * 2.1 - t * l[2] * .7);
+        var y = h * (.36 + i * .025) + (v / 1.5) * h * l[0] * (1 + 2.2 * g) + (m.y * h - h * .36) * .35 * g;
+        if (px) ctx.lineTo(px, y); else ctx.moveTo(px, y);
+      }
+      ctx.strokeStyle = 'rgba(' + l[4] + ',' + l[5] + ')';
+      ctx.lineWidth = l[6];
+      ctx.shadowColor = 'rgba(' + l[4] + ',.6)';
+      ctx.shadowBlur = i ? 0 : 14;
+      ctx.stroke();
+    });
+  }
+  function loop(){
+    if (!vis){ run = false; return; }
+    run = true; t += .016; draw(); requestAnimationFrame(loop);
+  }
+  size(); draw();
+  addEventListener('resize', function(){ size(); draw(); });
+  if (!reduce){
+    new IntersectionObserver(function(e){ vis = e[0].isIntersecting; if (vis && !run) loop(); }).observe(hero);
+    hero.addEventListener('pointermove', function(e){
+      var r = hero.getBoundingClientRect();
+      m.tx = (e.clientX - r.left) / r.width; m.ty = (e.clientY - r.top) / r.height; m.ta = 1;
+    });
+    hero.addEventListener('pointerleave', function(){ m.ta = 0; });
+    loop();
+  }
+})();
+</script>
+</body>
+</html>
